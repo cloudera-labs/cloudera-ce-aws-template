@@ -46,6 +46,7 @@ resource "ansible_group" "pgadmin" {
 resource "ansible_group" "keycloak" {
   name = "keycloak"
 }
+
 resource "ansible_group" "manager" {
   name = "cloudera_manager"
 }

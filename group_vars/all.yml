@@ -59,7 +59,7 @@ dns_domain: "cldr.arpa" # Non-routable, internal domain managed by the local Fre
 public_domain: "nip.io" # Externally routable domain for reverse proxy endpoints 
 
 ### Feature toggles (see services.yml for usage)
-enable_keycloak: true
+enable_keycloak: false
 enable_prometheus: true
 enable_freeipa_wildcard_profile: true
 enable_postgres_tls: true
