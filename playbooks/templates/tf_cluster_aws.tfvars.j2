@@ -45,6 +45,8 @@ vpc_ingress_cidr    = [
 public_domain              = "{{ public_domain }}"
 private_domain             = "{{ dns_domain }}"
 
+create_acme_security_group = {{ (not (caddy_self_signed | default(false) | bool)) | ternary('true', 'false') }}
+
 {% if asset_tags is defined and asset_tags is mapping %}
 asset_tags = {
 {%   for k, v in asset_tags.items() %}

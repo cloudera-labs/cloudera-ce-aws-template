@@ -17,8 +17,9 @@
 module "cluster_network" {
   source = "git::https://github.com/cloudera-labs/terraform-cloudera-ce-infrastructure-aws.git//modules/network?ref=main"
 
-  prefix = var.prefix
-  vpc_id = aws_vpc.pvc_base.id
+  prefix                     = var.prefix
+  vpc_id                     = aws_vpc.pvc_base.id
+  create_acme_security_group = var.create_acme_security_group
 }
 
 resource "aws_vpc_security_group_egress_rule" "pvc_base" {
@@ -33,7 +34,7 @@ resource "aws_ec2_managed_prefix_list" "pvc_base" {
   name           = "${var.prefix}-pvc-base-ingress"
   address_family = "IPv4"
   max_entries    = length(var.vpc_ingress_cidr)
-  
+
   dynamic "entry" {
     for_each = var.vpc_ingress_cidr
     content {
@@ -83,6 +84,16 @@ resource "aws_vpc_security_group_ingress_rule" "reverse_proxy" {
   ip_protocol       = "tcp"
   to_port           = var.reverse_proxy_port
   tags              = { Name = "${var.prefix}-pvc-base-reverse-proxy" }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "reverse_proxy_http" {
+  security_group_id = aws_security_group.reverse_proxy.id
+  description       = "Reverse Proxy HTTP traffic"
+  prefix_list_id    = aws_ec2_managed_prefix_list.pvc_base.id
+  from_port         = 80
+  ip_protocol       = "tcp"
+  to_port           = 80
+  tags              = { Name = "${var.prefix}-pvc-base-reverse-proxy-http" }
 }
 
 resource "aws_security_group" "knox_gateway" {

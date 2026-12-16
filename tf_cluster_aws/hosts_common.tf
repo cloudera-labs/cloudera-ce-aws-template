@@ -54,13 +54,15 @@ module "gateway" {
   instance_type = "t3a.medium"
   subnet_ids    = module.cluster_network.public_subnets[*].id
   ssh_key_pair  = aws_key_pair.pvc_base.key_name
-  security_groups = [
-    module.cluster_network.intra_cluster_security_group.id,
-    module.cluster_network.acme_tls_security_group.id,
-    aws_security_group.ssh_proxy.id,
-    aws_security_group.knox_gateway.id,
-    aws_security_group.reverse_proxy.id
-  ]
+  security_groups = concat(
+    [module.cluster_network.intra_cluster_security_group.id],
+    var.create_acme_security_group ? [module.cluster_network.acme_tls_security_group.id] : [],
+    [
+      aws_security_group.ssh_proxy.id,
+      aws_security_group.knox_gateway.id,
+      aws_security_group.reverse_proxy.id
+    ]
+  )
   public_ip = true
 }
 

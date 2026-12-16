@@ -45,6 +45,12 @@ variable "ssh_private_key_file" {
 
 # ------- Network Resources -------
 
+variable "create_acme_security_group" {
+  type        = bool
+  description = "Create and attach the ACME HTTP-01 security group for public certificate validation"
+  default     = true
+}
+
 variable "vpc_name" {
   type        = string
   description = "VPC name"
