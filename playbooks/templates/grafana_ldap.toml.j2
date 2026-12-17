@@ -8,7 +8,9 @@ ssl_skip_verify = false
 bind_dn = "uid=grafana-bind,cn=users,cn=accounts,{{ ipa_base_dn }}"
 bind_password = "{{ grafana_bind_password }}"
 
-search_filter = "(uid=%s)"
+# Exclude the FreeIPA 'admin' account so the local Grafana 'admin' always authenticates locally.
+# Otherwise LDAP matches it and user sync fails with "cannot remove last grafana admin".
+search_filter = "(&(uid=%s)(!(uid=admin)))"
 search_base_dns = ["cn=users,cn=accounts,{{ ipa_base_dn }}"]
 
 group_search_filter = "(&(objectClass=ipausergroup)(member=%s))"
