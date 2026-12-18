@@ -65,6 +65,11 @@
     - role: cloudera.exe.postgresql_client
     - role: cloudera.exe.prereq_dataviz
     - role: cloudera.exe.prereq_hue
+  tasks:
+    - name: Install psycopg2-binary in correct location for Hue 
+      ansible.builtin.pip:
+        name: psycopg2-binary==2.9.10
+        extra_args: "--target /opt/cloudera/cm-agent/thirdparty"
 
 - name: Configure databases for cluster services
   hosts: postgresql
